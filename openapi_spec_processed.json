@@ -3,7 +3,7 @@
   "info": {
     "title": "IGVF Catalog",
     "description": "IGVF Catalog OpenAPI compliant REST API built using tRPC with Express.\n\nOur database uses 0-based, half-open coordinates for genomic coordinates in the GRCh38 (human) and GRCm39 (mouse) reference genomes.\n\nData is licensed under the <a href=https://creativecommons.org/licenses/by/4.0/ target=\"_blank\">Creative Commons license</a> and the software is licensed under the <a href=https://spdx.org/licenses/MIT.html target=\"_blank\">MIT license</a>.",
-    "version": "1.3.1.dev20261120231234"
+    "version": "1.3.1.dev20261130191919"
   },
   "servers": [
     {
@@ -5164,6 +5164,7 @@
             "schema": {
               "type": "string",
               "enum": [
+                "Arrayed semi-qY2H",
                 "DUAL-IPA",
                 "ESM-1v",
                 "MutPred2",
@@ -7488,7 +7489,7 @@
     "/coding-variants/phenotypes": {
       "get": {
         "operationId": "phenotypesFromCodingVariants",
-        "description": "Retrieve phenotypes associated with the query coding variant.<br>     At least one of these fields is required: coding_variant_name, hgvsp, uniprot_name, gene_name, amino_acid_position, transcript_id, method, files_fileset. <br>     For MutPred2 results, the molecular mechanisms it predicts the substitution to disrupt are returned in property_scores. <br>     The limit parameter controls the page size and can not exceed 100. <br>     Pagination is 0-based. <br> <br>     <div class=\"method-examples\"> <strong>Examples by method</strong> <p class=\"method-example-description\">These examples are grouped by method; use the <code>method</code> filter to return data from a specific method.</p> <div class=\"method-example-tabs\"> <button class=\"method-example-tab is-active\" data-method-example-tab=\"dual-ipa\">DUAL-IPA</button> <button class=\"method-example-tab\" data-method-example-tab=\"esm-1v\">ESM-1v</button> <button class=\"method-example-tab\" data-method-example-tab=\"mutpred2\">MutPred2</button> <button class=\"method-example-tab\" data-method-example-tab=\"sge\">SGE</button> <button class=\"method-example-tab\" data-method-example-tab=\"vamp-seq\">VAMP-seq</button> <button class=\"method-example-tab\" data-method-example-tab=\"variant-painting\">Variant painting via fluorescence</button> </div> <div class=\"method-example-panel is-active\" data-method-example-panel=\"dual-ipa\"> <strong>DUAL-IPA:</strong> <div class=\"method-query-example\"> <strong>Single result</strong>  <ul> <li>coding_variant_name = ACSF3_ENST00000317447_p.Ala17Pro_c.49G-C</li> <li>method = DUAL-IPA</li> </ul> </div> <div class=\"method-query-example\"> <strong>Group results</strong>  <ul> <li>gene_name = ACSF3</li> <li>method = DUAL-IPA</li> </ul> </div> </div> <div class=\"method-example-panel\" data-method-example-panel=\"esm-1v\"> <strong>ESM-1v:</strong> <div class=\"method-query-example\"> <strong>Single result</strong>  <ul> <li>coding_variant_name = A1BG_ENST00000263100_p.Ala118Asn_c.352_353delinsAA</li> <li>method = ESM-1v</li> </ul> </div> <div class=\"method-query-example\"> <strong>Group results</strong>  <ul> <li>gene_name = A1BG</li> <li>method = ESM-1v</li> </ul> </div> </div> <div class=\"method-example-panel\" data-method-example-panel=\"mutpred2\"> <strong>MutPred2:</strong> <div class=\"method-query-example\"> <strong>Single result</strong>  <ul> <li>coding_variant_name = A1BG_ENST00000263100_p.Ala118Arg_c.352_353delinsCG</li> <li>method = MutPred2</li> </ul> </div> <div class=\"method-query-example\"> <strong>Group results</strong>  <ul> <li>gene_name = A1BG</li> <li>method = MutPred2</li> </ul> </div> </div> <div class=\"method-example-panel\" data-method-example-panel=\"sge\"> <strong>SGE:</strong> <div class=\"method-query-example\"> <strong>Single result</strong>  <ul> <li>coding_variant_name = BRCA2_ENST00000380152__NC_000013.11:g.32319075A-C_splicing</li> <li>method = SGE</li> </ul> </div> <div class=\"method-query-example\"> <strong>Group results</strong>  <ul> <li>gene_name = BRCA2</li> <li>method = SGE</li> </ul> </div> </div> <div class=\"method-example-panel\" data-method-example-panel=\"vamp-seq\"> <strong>VAMP-seq:</strong> <div class=\"method-query-example\"> <strong>Single result</strong>  <ul> <li>coding_variant_name = CYP2C19_ENST00000371321_p.Ala103=_c.309T-G</li> <li>method = VAMP-seq</li> </ul> </div> <div class=\"method-query-example\"> <strong>Group results</strong>  <ul> <li>gene_name = CYP2C19</li> <li>method = VAMP-seq</li> </ul> </div> </div> <div class=\"method-example-panel\" data-method-example-panel=\"variant-painting\"> <strong>Variant painting via fluorescence:</strong> <div class=\"method-query-example\"> <strong>Single result</strong>  <ul> <li>coding_variant_name = LITAF_ENST00000622633_p.Pro135Thr_c.403C-A</li> <li>method = Variant painting via fluorescence</li> </ul> </div> <div class=\"method-query-example\"> <strong>Group results</strong>  <ul> <li>gene_name = LITAF</li> <li>method = Variant painting via fluorescence</li> </ul> </div> </div> </div>",
+        "description": "Retrieve phenotypes associated with the query coding variant.<br>     At least one of these fields is required: coding_variant_name, hgvsp, uniprot_name, gene_name, amino_acid_position, transcript_id, method, files_fileset. <br>     For MutPred2 results, the molecular mechanisms it predicts the substitution to disrupt are returned in property_scores. <br>     The limit parameter controls the page size and can not exceed 100. <br>     Pagination is 0-based. <br> <br>     <div class=\"method-examples\"> <strong>Examples by method</strong> <p class=\"method-example-description\">These examples are grouped by method; use the <code>method</code> filter to return data from a specific method.</p> <div class=\"method-example-tabs\"> <button class=\"method-example-tab is-active\" data-method-example-tab=\"semi-qy2h\">Arrayed semi-qY2H</button> <button class=\"method-example-tab\" data-method-example-tab=\"dual-ipa\">DUAL-IPA</button> <button class=\"method-example-tab\" data-method-example-tab=\"esm-1v\">ESM-1v</button> <button class=\"method-example-tab\" data-method-example-tab=\"mutpred2\">MutPred2</button> <button class=\"method-example-tab\" data-method-example-tab=\"sge\">SGE</button> <button class=\"method-example-tab\" data-method-example-tab=\"vamp-seq\">VAMP-seq</button> <button class=\"method-example-tab\" data-method-example-tab=\"variant-painting\">Variant painting via fluorescence</button> </div> <div class=\"method-example-panel is-active\" data-method-example-panel=\"semi-qy2h\"> <strong>Arrayed semi-qY2H:</strong> <div class=\"method-query-example\"> <strong>Single result</strong>  <ul> <li>coding_variant_name = ACSF3_ENST00000317447_p.Arg10Trp_c.28C-T</li> <li>method = Arrayed semi-qY2H</li> </ul> </div> <div class=\"method-query-example\"> <strong>Group results</strong>  <ul> <li>gene_name = ACSF3</li> <li>method = Arrayed semi-qY2H</li> </ul> </div> </div> <div class=\"method-example-panel\" data-method-example-panel=\"dual-ipa\"> <strong>DUAL-IPA:</strong> <div class=\"method-query-example\"> <strong>Single result</strong>  <ul> <li>coding_variant_name = ACSF3_ENST00000317447_p.Ala17Pro_c.49G-C</li> <li>method = DUAL-IPA</li> </ul> </div> <div class=\"method-query-example\"> <strong>Group results</strong>  <ul> <li>gene_name = ACSF3</li> <li>method = DUAL-IPA</li> </ul> </div> </div> <div class=\"method-example-panel\" data-method-example-panel=\"esm-1v\"> <strong>ESM-1v:</strong> <div class=\"method-query-example\"> <strong>Single result</strong>  <ul> <li>coding_variant_name = A1BG_ENST00000263100_p.Ala118Asn_c.352_353delinsAA</li> <li>method = ESM-1v</li> </ul> </div> <div class=\"method-query-example\"> <strong>Group results</strong>  <ul> <li>gene_name = A1BG</li> <li>method = ESM-1v</li> </ul> </div> </div> <div class=\"method-example-panel\" data-method-example-panel=\"mutpred2\"> <strong>MutPred2:</strong> <div class=\"method-query-example\"> <strong>Single result</strong>  <ul> <li>coding_variant_name = A1BG_ENST00000263100_p.Ala118Arg_c.352_353delinsCG</li> <li>method = MutPred2</li> </ul> </div> <div class=\"method-query-example\"> <strong>Group results</strong>  <ul> <li>gene_name = A1BG</li> <li>method = MutPred2</li> </ul> </div> </div> <div class=\"method-example-panel\" data-method-example-panel=\"sge\"> <strong>SGE:</strong> <div class=\"method-query-example\"> <strong>Single result</strong>  <ul> <li>coding_variant_name = BRCA2_ENST00000380152__NC_000013.11:g.32319075A-C_splicing</li> <li>method = SGE</li> </ul> </div> <div class=\"method-query-example\"> <strong>Group results</strong>  <ul> <li>gene_name = BRCA2</li> <li>method = SGE</li> </ul> </div> </div> <div class=\"method-example-panel\" data-method-example-panel=\"vamp-seq\"> <strong>VAMP-seq:</strong> <div class=\"method-query-example\"> <strong>Single result</strong>  <ul> <li>coding_variant_name = CYP2C19_ENST00000371321_p.Ala103=_c.309T-G</li> <li>method = VAMP-seq</li> </ul> </div> <div class=\"method-query-example\"> <strong>Group results</strong>  <ul> <li>gene_name = CYP2C19</li> <li>method = VAMP-seq</li> </ul> </div> </div> <div class=\"method-example-panel\" data-method-example-panel=\"variant-painting\"> <strong>Variant painting via fluorescence:</strong> <div class=\"method-query-example\"> <strong>Single result</strong>  <ul> <li>coding_variant_name = LITAF_ENST00000622633_p.Pro135Thr_c.403C-A</li> <li>method = Variant painting via fluorescence</li> </ul> </div> <div class=\"method-query-example\"> <strong>Group results</strong>  <ul> <li>gene_name = LITAF</li> <li>method = Variant painting via fluorescence</li> </ul> </div> </div> </div>",
         "tags": [
           "IGVF Data"
         ],
@@ -7541,6 +7542,7 @@
             "schema": {
               "type": "string",
               "enum": [
+                "Arrayed semi-qY2H",
                 "DUAL-IPA",
                 "ESM-1v",
                 "MutPred2",
@@ -10986,6 +10988,7 @@
             "schema": {
               "type": "string",
               "enum": [
+                "Arrayed semi-qY2H",
                 "DUAL-IPA",
                 "ESM-1v",
                 "MutPred2",
@@ -11112,6 +11115,7 @@
             "schema": {
               "type": "string",
               "enum": [
+                "Arrayed semi-qY2H",
                 "DUAL-IPA",
                 "ESM-1v",
                 "MutPred2",
@@ -15751,6 +15755,9 @@
               "enum": [
                 "AAV-MPRA",
                 "ATAC-seq",
+                "Arrayed semi-qY2H v1",
+                "Arrayed semi-qY2H v2",
+                "Arrayed semi-qY2H v3",
                 "CC-Perturb-seq",
                 "CRISPR FACS screen",
                 "CRISPR FlowFISH screen",
@@ -15788,6 +15795,7 @@
               "enum": [
                 "ADASTRA",
                 "ATAC-seq",
+                "Arrayed semi-qY2H",
                 "BlueSTARR",
                 "COXPRESdb",
                 "CRISPR screen",
@@ -15877,6 +15885,7 @@
               "enum": [
                 "2024_multistep",
                 "AD_MPRA",
+                "Arrayed semi-qY2H analysis scripts",
                 "BCalm",
                 "BEDTools",
                 "BIRD",
