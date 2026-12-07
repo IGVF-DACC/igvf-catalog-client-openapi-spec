@@ -39,6 +39,7 @@ Jobs:
 3. **publish-spec** (not on the post channel): commits the spec to this repo's channel branch once every client has succeeded. On release it also creates the `vX.Y.Z` release here, with the spec files attached.
 4. **mcp** (release only)
    - Bumps `igvf-catalog-mcp` to `X.Y.Z` (`scripts/bump_mcp.py`), pinned to `igvf-catalog-async-client==X.Y.Z`.
+     If the branch has the Claude Code plugin manifest (`.claude-plugin/plugin.json`), it also sets the plugin's `version` and the `igvf-catalog-mcp==X.Y.Z` the plugin runs, which the MCP tests require to equal the server version.
    - Runs its tests against the async client wheel built in the clients job.
    - Waits for that client to appear on PyPI.
    - Pushes `main` and `dev` and releases it, which publishes it to PyPI.
@@ -115,7 +116,7 @@ scripts/generate_client.sh python ../igvf-catalog-python-client build 1.3.0.post
 | `scripts/generate_client.sh` | Wipes the files listed in `.openapi-generator/FILES`, runs the generator, reorders the README and copies the specs in: both to the repo root, and the processed spec into the Python package |
 | `scripts/reorder_readme.py` + `ordering.txt` | Orders the README endpoint table by `ordering.txt` (add new endpoints there) |
 | `scripts/smoke_test_python.py` | Offline import, version and API check for an installed Python client, plus a check of the shipped spec (present, parses, enough operations, `info.version` = package version without `.postN`) |
-| `scripts/bump_mcp.py` | Sets the igvf-catalog-mcp version and pins it to the matching async client (release job) |
+| `scripts/bump_mcp.py` | Sets the igvf-catalog-mcp version (and its Claude Code plugin's version and server pin) and pins it to the matching async client (release job) |
 | `config/*.yaml` | Generator options per client. License (MIT) and author (IGVF DACC) are set here |
 | `openapitools.json` | Pins openapi-generator **7.14.0** for every client. Upgrade it deliberately, in its own change |
 | `openapi_spec.json`, `openapi_spec_processed.json` | The latest spec for this branch, written by CI |
